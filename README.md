@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 💍 Zubayr & Asmo — To'y Taklifi
 
 **Next.js 15** bilan qurilgan to'y taklifi sayti.
@@ -126,3 +127,6 @@ netlify deploy --prod
 | `--gold` | `#c9a84c` | Oltin rang |
 | `--navy` | `#1a1a2e` | To'q ko'k |
 | `--text-muted` | `#8b7355` | Ikkinchi darajali matn |
+=======
+# wedding-invite
+>>>>>>> fa9be3cd44cea809bf606526be53f3c2c5cc2368
