@@ -1,0 +1,971 @@
+/* ============================================================
+   globals.css — Asosiy uslublar fayli
+   Ranglarni va CSS o'zgaruvchilarni shu yerdan o'zgartiring
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS o'zgaruvchilari ── */
+:root {
+  --cream: #fbf7ef;
+  --warm-cream: #f5edd6;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --gold-dark: #a07830;
+  --navy: #1a1a2e;
+  --navy-light: #2d2d4a;
+  --text-dark: #2c2416;
+  --text-muted: #8b7355;
+  --radius: 0.5rem;
+
+  /* Soya o'zgaruvchilari */
+  --shadow-gold-sm: 0 4px 16px rgba(201, 168, 76, 0.15);
+  --shadow-gold-md: 0 8px 32px rgba(201, 168, 76, 0.22);
+  --shadow-gold-lg: 0 16px 56px rgba(201, 168, 76, 0.28);
+  --shadow-card: 0 4px 24px rgba(44, 36, 22, 0.08);
+  --shadow-card-hover: 0 12px 48px rgba(44, 36, 22, 0.14);
+}
+
+/* ── Asosiy reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATSIYALAR
+   ═══════════════════════════════════════════ */
+
+/* Bismillah kirish ekrani */
+@keyframes bismillahFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+/* Yuqoriga chiqish */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Oddiy chiqish */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Zarrachalar (particles) */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-40px) scale(1.05);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-90px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* Asta suzish (hero elementi) */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Rasm katta bo'lishi (hero bg) */
+@keyframes cinematicZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+/* Oltin yiltillashi */
+@keyframes goldGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(201, 168, 76, 0.3),
+      0 0 20px rgba(201, 168, 76, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(201, 168, 76, 0.6),
+      0 0 44px rgba(201, 168, 76, 0.25);
+  }
+}
+
+/* Matn oltin yiltillashi */
+@keyframes goldGlowText {
+  0%,
+  100% {
+    text-shadow: 0 0 8px rgba(201, 168, 76, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 24px rgba(201, 168, 76, 0.7),
+      0 0 48px rgba(201, 168, 76, 0.3);
+  }
+}
+
+/* Hisoblagich yiltillashi */
+@keyframes countdownGlow {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Chiziq kengayishi */
+@keyframes dividerExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Aylana harakati */
+@keyframes rotatePattern {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Oltin pulsatsiya */
+@keyframes pulseGold {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.025);
+  }
+}
+
+/* Muvaffaqiyat sakrashi */
+@keyframes successBounce {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Hisoblagich raqam flip */
+@keyframes flipIn {
+  0% {
+    transform: rotateX(-90deg) translateY(-50%);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Shimmer effekti */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   KIRISH EKRANI (Opening Screen)
+   ═══════════════════════════════════════════ */
+
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  animation: bismillahFadeIn 3.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.bismillah-text {
+  font-family: "Amiri", serif;
+  font-size: clamp(1.9rem, 6.5vw, 3.4rem);
+  color: var(--gold);
+  text-align: center;
+  direction: rtl;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  animation: goldGlowText 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+   ═══════════════════════════════════════════ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(26, 26, 46, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.22);
+}
+
+.navbar-logo {
+  font-family: "Amiri", serif;
+  font-size: 1.15rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  border-radius: 100px;
+  padding: 4px;
+}
+
+.lang-btn {
+  padding: 4px 13px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  animation: cinematicZoom 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 46, 0.48) 0%,
+    rgba(26, 26, 46, 0.22) 38%,
+    rgba(26, 26, 46, 0.52) 78%,
+    rgba(26, 26, 46, 0.78) 100%
+  );
+}
+
+.gold-pattern-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.055'%3E%3Cpath d='M30 0L37.5 7.5L45 0L52.5 7.5L60 0L60 7.5L52.5 15L60 22.5L60 30L52.5 22.5L45 30L37.5 22.5L30 30L22.5 22.5L15 30L7.5 22.5L0 30L0 22.5L7.5 15L0 7.5L0 0L7.5 7.5L15 0L22.5 7.5L30 0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.quran-verse {
+  font-family: "Amiri", serif;
+  font-size: clamp(1rem, 3.8vw, 1.5rem);
+  color: rgba(201, 168, 76, 0.88);
+  direction: rtl;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.6rem;
+  animation: fadeInUp 1s ease-out 0.3s both;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.couple-names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.2rem, 13vw, 6.5rem);
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 0.6rem;
+  animation: fadeInUp 1s ease-out 0.5s both;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.38);
+  font-weight: 400;
+}
+
+.couple-names-sub {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(0.85rem, 3vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0.16em;
+  margin-bottom: 2rem;
+  animation: fadeInUp 1s ease-out 0.7s both;
+}
+
+.hero-date {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+  animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.hero-time {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(0.85rem, 3vw, 1rem);
+  color: rgba(201, 168, 76, 0.92);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: fadeInUp 1s ease-out 1s both;
+}
+
+/* Particle (zarracha) */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(201, 168, 76, 0.55) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: floatUp linear infinite;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION UMUMIY
+   ═══════════════════════════════════════════ */
+
+.section-base {
+  padding: 5.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-eyebrow {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-title-light {
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════
+   ISLAMIC DIVIDER
+   ═══════════════════════════════════════════ */
+
+.islamic-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 2.2rem auto;
+  max-width: 320px;
+}
+
+.divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.55;
+}
+
+.divider-ornament {
+  color: var(--gold);
+  font-size: 1.1rem;
+  animation: pulseGold 3.2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+   COUNTDOWN
+   ═══════════════════════════════════════════ */
+
+.date-section-bg {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.date-section-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.035'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.date-big {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(4rem, 18vw, 8rem);
+  color: var(--gold);
+  line-height: 0.88;
+  font-weight: 300;
+  animation: goldGlowText 4s ease-in-out infinite;
+  letter-spacing: -0.02em;
+}
+
+.date-month-year {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(0.85rem, 3vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+}
+
+/* Hisoblagich grid */
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+  perspective: 300px;
+}
+
+.countdown-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.8rem, 9vw, 4.5rem);
+  font-weight: 300;
+  color: var(--navy);
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  min-width: 2ch;
+  text-align: center;
+  display: block;
+  animation: countdownGlow 3s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.countdown-number.flip {
+  animation: flipIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.countdown-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(201, 168, 76, 0.62);
+  margin-top: 8px;
+}
+
+.countdown-separator {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.4rem;
+  color: rgba(201, 168, 76, 0.35);
+  align-self: flex-start;
+  padding-top: 6px;
+  font-weight: 300;
+  animation: pulseGold 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+   TUGMALAR
+   ═══════════════════════════════════════════ */
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-dark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.9rem 2.4rem;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: var(--shadow-gold-sm);
+}
+
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.btn-gold:hover::before {
+  opacity: 1;
+}
+
+.btn-gold:hover {
+  color: var(--navy);
+  box-shadow: var(--shadow-gold-md);
+  transform: translateY(-2px);
+}
+
+.btn-gold span,
+.btn-gold svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-gold-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+  border: 1.5px solid var(--gold);
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.9rem 2.4rem;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-gold-md);
+}
+
+.btn-gold-solid:hover {
+  box-shadow: var(--shadow-gold-lg);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--navy);
+}
+
+.btn-gold-solid:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════
+   RSVP
+   ═══════════════════════════════════════════ */
+
+.rsvp-choice-btn {
+  flex: 1;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  border: 1.5px solid;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: transparent;
+}
+
+.rsvp-choice-btn.coming {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+.rsvp-choice-btn.coming.active,
+.rsvp-choice-btn.coming:hover {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(201, 168, 76, 0.38);
+}
+
+.rsvp-choice-btn.not-coming {
+  border-color: rgba(139, 115, 85, 0.38);
+  color: var(--text-muted);
+}
+
+.rsvp-choice-btn.not-coming.active,
+.rsvp-choice-btn.not-coming:hover {
+  background: rgba(139, 115, 85, 0.12);
+  border-color: var(--text-muted);
+  color: var(--text-dark);
+}
+
+/* Form inputlar */
+.form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(201, 168, 76, 0.28);
+  border-radius: 14px;
+  padding: 0.9rem 1.15rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-card);
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.14), var(--shadow-card);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+textarea.form-input {
+  resize: none;
+  min-height: 96px;
+}
+
+/* Muvaffaqiyat kartasi */
+.success-card {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  animation: successBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.success-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 1.3rem;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: goldGlow 2.2s ease-in-out infinite;
+  box-shadow: var(--shadow-gold-md);
+}
+
+/* ═══════════════════════════════════════════
+   KARTALAR
+   ═══════════════════════════════════════════ */
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(245, 237, 214, 0.65)
+  );
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  border-radius: 26px;
+  padding: 2.8rem 2.2rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(201, 168, 76, 0.06);
+  transition: all 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-card-hover), 0 0 0 1px rgba(201, 168, 76, 0.12),
+    var(--shadow-gold-sm);
+  transform: translateY(-4px);
+}
+
+/* ═══════════════════════════════════════════
+   MUSIQA TUGMASI
+   ═══════════════════════════════════════════ */
+
+.music-btn {
+  position: fixed;
+  bottom: 26px;
+  right: 22px;
+  z-index: 1000;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-gold-md);
+  animation: goldGlow 3.2s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-gold-lg);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+
+.footer-section {
+  background: var(--navy);
+  padding: 3.5rem 1.5rem 2.2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-gold-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin-bottom: 2.8rem;
+  opacity: 0.45;
+}
+
+.footer-names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  font-weight: 400;
+}
+
+.footer-dua {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.06em;
+  max-width: 290px;
+  margin: 0 auto 1.6rem;
+  line-height: 1.75;
+}
+
+.footer-copyright {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.12em;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.42s;
+}
+
+/* ═══════════════════════════════════════════
+   TIL O'ZGARISHI
+   ═══════════════════════════════════════════ */
+
+.lang-transition {
+  transition: opacity 0.32s ease;
+}
+
+.lang-transition.fading {
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════
+   GEO NAQSHLAR
+   ═══════════════════════════════════════════ */
+
+.geo-ornament {
+  position: absolute;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   MOBIL MOSLASHTIRISH
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+  .countdown-grid {
+    gap: 0.55rem;
+  }
+
+  .countdown-item {
+    min-width: 58px;
+  }
+
+  .countdown-number {
+    font-size: 2.4rem;
+  }
+
+  .btn-gold,
+  .btn-gold-solid {
+    padding: 0.8rem 1.7rem;
+    font-size: 0.85rem;
+  }
+
+  .glass-card {
+    padding: 2rem 1.4rem;
+  }
+
+  .section-base {
+    padding: 4rem 1.2rem;
+  }
+}
