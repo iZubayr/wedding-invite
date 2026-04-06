@@ -124,7 +124,7 @@ export const translations = {
     play: { latin: "Musiqani boshlash", cyrillic: "Мусиқани бошлаш" },
     pause: { latin: "Musiqani to'xtatish", cyrillic: "Мусиқани тўхтатиш" },
     // ⬇ Musiqa URL sini shu yerda o'zgartiring
-    src: "https://dl2.mp3party.net/online/9039578.mp3",
+    src: "https://mp3.muzfine.net/files/2025-02/muhammad-al-muqit-wedding-nasheed.mp3",
   },
 } as const;
 
