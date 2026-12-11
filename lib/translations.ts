@@ -111,7 +111,7 @@ export const translations = {
     names: { latin: "Zubayr & Asmo", cyrillic: "Зубайр & Асмо" },
     dua: {
       latin: "Alloh taolo bu oilaga baxt va baraka bersin. Omin.",
-      cyrillic: "Аллоҳ таоло бу оилага бахт ва барака берсин. Омин.",
+      cyrillic: "Аллоҳ таоло бу оилага бахт va барака берсин. Омин.",
     },
     copyright: {
       latin: "© 2026 · Barchasi sevgi bilan",
@@ -122,9 +122,9 @@ export const translations = {
   // ---------- MUSIC BUTTON ----------
   music: {
     play: { latin: "Musiqani boshlash", cyrillic: "Мусиқани бошлаш" },
-    pause: { latin: "Musiqani to'xtatish", cyrillic: "Мусиқани тўхтатиш" },
+    pause: { latin: "Musiqani to'xtatish", cyrillic: "Мусиқани тўхтатиish" },
     // ⬇ Musiqa URL sini shu yerda o'zgartiring
-    src: "https://mp3.muzfine.net/files/2025-02/muhammad-al-muqit-wedding-nasheed.mp3",
+    src: `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/wedding.mp3`,
   },
 } as const;
 
